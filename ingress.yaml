@@ -8,17 +8,17 @@ metadata:
 spec:
   ingressClassName: traefik
   tls:
-    - hosts:
-        - sebastien.andromed.cloud
-      secretName: relais-tls
+  - hosts:
+    - sebastien.andromed.cloud
+    secretName: relais-tls
   rules:
-    - host: sebastien.andromed.cloud
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: web
-                port:
-                  number: 8080
+  - host: sebastien.andromed.cloud
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: web
+            port:
+              number: 8080
