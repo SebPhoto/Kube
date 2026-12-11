@@ -1,11 +1,28 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: relais-data-01
+  name: relais-data-sebastien
   namespace: sebastien
 spec:
   accessModes:
     - ReadWriteOnce
+  storageClassName: relais-local
+  volumeName: relais-data-sebastien
   resources:
     requests:
       storage: 1Gi
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: relais-data-sebastien
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: relais-local
+  hostPath:
+    path: /app/data/relais-data
+    type: DirectoryOrCreate
