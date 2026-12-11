@@ -50,7 +50,7 @@ spec:
       volumes:
       - name: db-data
         persistentVolumeClaim:
-          claimName: relais-data-01
+          claimName: relais-data
 ---
 apiVersion: v1
 kind: Service
