@@ -10,7 +10,7 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   storageClassName: relais-local
   hostPath:
-    path: /app/data/relais-data-sebastien
+    path: /app/data/relais-data
     type: DirectoryOrCreate
 ---
 apiVersion: v1
